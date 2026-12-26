@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://sriglowcraft.onrender.com/sitemap.xml
