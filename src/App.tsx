@@ -83,42 +83,15 @@ const [selectedImageIndex, setSelectedImageIndex] = useState(0)
       </header>
 
       <main>
-        <section className="hero" id="home">
-          <div className="hero-content">
-            <p className="eyebrow">THE ART OF HANDMADE LIVING</p>
+        
+<section className="hero hero-banner" id="home">
+  <img
+    src="/sriglowcraft-hero-banner.webp"
+    alt="SriGlowCraft handmade candle stands and elegant home decor"
+    className="hero-banner-image"
+  />
+</section>
 
-            <h1>
-              Beauty in
-              <br />
-              Every <em>Detail.</em>
-            </h1>
-
-            <p className="hero-description">
-              Thoughtfully handcrafted candle stands and
-              home decor pieces that bring warmth,
-              elegance and personality into your space.
-            </p>
-
-            <a href="#collection" className="primary-button">
-              DISCOVER OUR COLLECTION →
-            </a>
-
-            <p className="hero-note">
-              Designed with care. Crafted by hand.
-            </p>
-          </div>
-
-          <div className="hero-image">
-            <img
-              src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=1200"
-              alt="Elegant candle arrangement"
-            />
-            <div className="image-caption">
-              <span>THE SIGNATURE COLLECTION</span>
-              <span>01 / SGC</span>
-            </div>
-          </div>
-        </section>
 
         <section className="intro">
           <p className="eyebrow">A LITTLE MORE BEAUTY</p>
