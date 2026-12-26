@@ -449,3 +449,134 @@ h2 em {
     height: 55px;
   }
 }
+.product-description {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #8d7a66;
+  font-weight: 400;
+  margin: 0 0 18px;
+  max-width: 320px;
+}
+
+.product-image {
+  border-radius: 3px;
+  position: relative;
+}
+
+.product-image img {
+  width: 100%;
+  display: block;
+  transition: transform 0.7s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.06);
+}
+.collection {
+  background: #f8f5ef;
+  padding: 100px 8%;
+}
+
+.section-heading {
+  margin-bottom: 45px;
+}
+.product-card {
+  padding-bottom: 15px;
+}
+
+.product-category {
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  margin-bottom: 10px;
+}
+
+.product-card h3 {
+  line-height: 1.4;
+}
+
+.product-card a {
+  display: inline-block;
+  text-decoration: none;
+  color: #927653;
+  transition: color 0.3s ease;
+}
+
+.product-card a:hover {
+  color: #5e4934;
+}
+
+
+.gallery-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 16, 12, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.gallery-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-modal-content img {
+  max-width: 85%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.gallery-close,
+.gallery-nav {
+  position: absolute;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  cursor: pointer;
+  font-size: 32px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+.gallery-close {
+  top: -55px;
+  right: 0;
+}
+
+.gallery-prev {
+  left: 0;
+}
+
+.gallery-next {
+  right: 0;
+}
+
+.gallery-close:hover,
+.gallery-nav:hover {
+  background: #927653;
+}
+
+.product-image img {
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .gallery-modal-content img {
+    max-width: 78%;
+    max-height: 65vh;
+  }
+
+  .gallery-nav {
+    width: 36px;
+    height: 36px;
+    font-size: 25px;
+  }
+}

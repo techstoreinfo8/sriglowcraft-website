@@ -1,25 +1,48 @@
-
+import { useState } from 'react'
 import './App.css'
+
 
 const products = [
   {
     name: 'Concrete Candle Holder',
     category: 'HANDCRAFTED CANDLEWARE',
+    description: 'Simple, elegant candle accents for warm and beautiful spaces.',
     image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=700',
+  gallery: [
+  'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900',
+  'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=900',
+  'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=1000',
+],
+  
   },
   {
     name: 'Minimalist Home Decor',
     category: 'MODERN HOME DECOR',
+    description: 'Timeless decorative inspiration for thoughtfully styled homes.',
     image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700',
+  gallery: [
+  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900',
+  'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900',
+  'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900',
+],
   },
   {
     name: 'Decorative Living Collection',
     category: 'TIMELESS DECOR',
+    description: 'Beautiful details that bring character to everyday living.',
     image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700',
+ gallery: [
+  'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900',
+  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900',
+  'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900',
+],
+ 
   },
 ]
 
 function App() {
+const [selectedImages, setSelectedImages] = useState<string[] | null>(null)
+const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   return (
     <div className="website">
 
@@ -125,14 +148,30 @@ function App() {
             {products.map((product) => (
               <article className="product-card" key={product.name}>
                 <div className="product-image">
-                  <img src={product.image} alt={product.name} />
+                  <img
+  src={product.image}
+  alt={product.name}
+  onClick={() => {
+    setSelectedImages(product.gallery)
+    setSelectedImageIndex(0)
+  }}
+/>
                 </div>
                 <p className="product-category">
                   {product.category}
                 </p>
                 <h3>{product.name}</h3>
-                <a href="#contact">ENQUIRE ABOUT THIS PIECE →</a>
-              </article>
+                <p className="product-description">
+  {product.description}
+</p>
+
+<a
+  href={`https://mail.google.com/mail/?view=cm&fs=1&to=sriglowcraft.tech@gmail.com&su=${encodeURIComponent('Product enquiry: ' + product.name)}&body=${encodeURIComponent("Hello SriGlowCraft,\n\nI'm interested in " + product.name + ". Please share more details.\n\nThank you.")}`}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  ENQUIRE ABOUT THIS PIECE →
+</a>            </article>
             ))}
           </div>
         </section>
@@ -187,6 +226,14 @@ function App() {
           >
             FOLLOW US ON INSTAGRAM →
           </a>
+          <a
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=sriglowcraft.tech@gmail.com&su=SriGlowCraft%20General%20Enquiry&body=Hello%20SriGlowCraft%2C%0A%0AI%20would%20like%20to%20know%20more%20about%20your%20handmade%20collection.%0A%0AThank%20you."
+  target="_blank"
+  rel="noopener noreferrer"
+  className="primary-button"
+>
+  EMAIL US →
+</a>
         </section>
       </main>
 
@@ -200,7 +247,50 @@ function App() {
 </a>
         <p>Handcrafted with love. Made for your home.</p>
         <span>© 2026 SriGlowCraft. All rights reserved.</span>
-      </footer>
+            </footer>
+
+      {selectedImages && (
+        <div className="gallery-modal" onClick={() => setSelectedImages(null)}>
+          <div
+            className="gallery-modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="gallery-close"
+              onClick={() => setSelectedImages(null)}
+            >
+              ×
+            </button>
+
+            <button
+              className="gallery-nav gallery-prev"
+              onClick={() =>
+                setSelectedImageIndex(
+                  (selectedImageIndex - 1 + selectedImages.length) % selectedImages.length
+                )
+              }
+            >
+              ‹
+            </button>
+
+            <img
+              src={selectedImages[selectedImageIndex]}
+              alt="SriGlowCraft product preview"
+            />
+
+            <button
+              className="gallery-nav gallery-next"
+              onClick={() =>
+                setSelectedImageIndex(
+                  (selectedImageIndex + 1) % selectedImages.length
+                )
+              }
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      )}
 
     </div>
   )
