@@ -2,48 +2,14 @@ import { useState } from 'react'
 import './App.css'
 
 
+
 const products = [
-  {
-    name: 'Concrete Candle Holder',
-    category: 'HANDCRAFTED CANDLEWARE',
-    description: 'Simple, elegant candle accents for warm and beautiful spaces.',
-    image: '/products/product-1.jpg',
-    gallery: [
-  'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900',
-  'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=900',
-  'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=1000',
-],
-  
-  },
-  {
-    name: 'Minimalist Home Decor',
-    category: 'MODERN HOME DECOR',
-    description: 'Timeless decorative inspiration for thoughtfully styled homes.',
-    image: '/products/product-2.jpg',
-  gallery: [
-  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900',
-  'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900',
-  'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900',
-],
-  },
-  {
-    name: 'Decorative Living Collection',
-    category: 'TIMELESS DECOR',
-    description: 'Beautiful details that bring character to everyday living.',
-    image: '/products/product-3.jpg',
- gallery: [
-  'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900',
-  'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900',
-  'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900',
-],
- 
-  
-  },
   {
     name: 'Golden Aura – Tealight Holder',
     price: '\u20B9249',
     category: 'HANDCRAFTED CONCRETE DÉCOR',
-    description: 'An elegant handmade concrete tealight holder featuring a beautiful golden textured finish.',
+    description:
+      'An elegant handmade concrete tealight holder featuring a beautiful golden textured finish.',
     image: '/products/golden-aura/Golden-Aura-Front-Without-Candle.jpeg',
     gallery: [
       '/products/golden-aura/Golden-Aura-Front-Without-Candle.jpeg',
@@ -55,6 +21,7 @@ const products = [
     ],
   },
 ]
+
 
 function App() {
 const [selectedImages, setSelectedImages] = useState<string[] | null>(null)
