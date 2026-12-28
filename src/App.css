@@ -582,3 +582,37 @@ h2 em {
     font-size: 25px;
   }
 }
+.product-price {
+  margin-top: 12px;
+}
+
+.product-price p {
+  margin: 6px 0;
+}
+
+.product-price strong {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.product-price span:last-child {
+  color: #198754;
+  font-weight: 600;
+}
+
+.product-price del {
+  color: #888;
+  font-size: 14px;
+}
+
+.product-price p:last-child {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.product-stock {
+  color: #198754;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}

@@ -7,8 +7,8 @@ const products = [
     name: 'Concrete Candle Holder',
     category: 'HANDCRAFTED CANDLEWARE',
     description: 'Simple, elegant candle accents for warm and beautiful spaces.',
-    image: 'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=700',
-  gallery: [
+    image: '/products/product-1.jpg',
+    gallery: [
   'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=900',
   'https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=900',
   'https://images.unsplash.com/photo-1603006905003-be475563bc59?w=1000',
@@ -19,7 +19,7 @@ const products = [
     name: 'Minimalist Home Decor',
     category: 'MODERN HOME DECOR',
     description: 'Timeless decorative inspiration for thoughtfully styled homes.',
-    image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700',
+    image: '/products/product-2.jpg',
   gallery: [
   'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900',
   'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900',
@@ -30,13 +30,29 @@ const products = [
     name: 'Decorative Living Collection',
     category: 'TIMELESS DECOR',
     description: 'Beautiful details that bring character to everyday living.',
-    image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700',
+    image: '/products/product-3.jpg',
  gallery: [
   'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900',
   'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900',
   'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900',
 ],
  
+  
+  },
+  {
+    name: 'Golden Aura – Tealight Holder',
+    price: '\u20B9249',
+    category: 'HANDCRAFTED CONCRETE DÉCOR',
+    description: 'An elegant handmade concrete tealight holder featuring a beautiful golden textured finish.',
+    image: '/products/golden-aura/Golden-Aura-Front-Without-Candle.jpeg',
+    gallery: [
+      '/products/golden-aura/Golden-Aura-Front-Without-Candle.jpeg',
+      '/products/golden-aura/Golden-Aura-Front-With-Candle.jpeg',
+      '/products/golden-aura/Golden-Aura-Left-Side.jpeg',
+      '/products/golden-aura/Golden-Aura-Right-Side.jpeg',
+      '/products/golden-aura/Golden-Aura-Top-View.jpeg',
+      '/products/golden-aura/Golden-Aura-Lifestyle.jpeg',
+    ],
   },
 ]
 
@@ -131,13 +147,27 @@ const [selectedImageIndex, setSelectedImageIndex] = useState(0)
 />
                 </div>
                 <p className="product-category">
-                  {product.category}
-                </p>
-                <h3>{product.name}</h3>
-                <p className="product-description">
+  {product.category}
+</p>
+
+<h3>{product.name}</h3>
+
+<p className="product-description">
   {product.description}
 </p>
 
+{product.name === 'Golden Aura – Tealight Holder' && (
+  <div className="product-price">
+    <p>
+      <strong>{'\u20B9'}249</strong>
+      <span> M.R.P: </span>
+      <del>{'\u20B9'}350</del>
+      <span> (29% off)</span>
+    </p>
+    <p>You pay {'\u20B9'}249</p>
+    <p className="product-stock">Only 2 available in stock</p>
+  </div>
+)}
 <a
   href={`https://mail.google.com/mail/?view=cm&fs=1&to=sriglowcraft.tech@gmail.com&su=${encodeURIComponent('Product enquiry: ' + product.name)}&body=${encodeURIComponent("Hello SriGlowCraft,\n\nI'm interested in " + product.name + ". Please share more details.\n\nThank you.")}`}
   target="_blank"
