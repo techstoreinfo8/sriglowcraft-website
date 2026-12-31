@@ -3,10 +3,14 @@ import './App.css'
 
 
 
+
 const products = [
   {
     name: 'Golden Aura – Tealight Holder',
-    price: '\u20B9249',
+    price: 249,
+    mrp: 350,
+    discount: '29% off',
+    stock: 2,
     category: 'HANDCRAFTED CONCRETE DÉCOR',
     description:
       'An elegant handmade concrete tealight holder featuring a beautiful golden textured finish.',
@@ -20,7 +24,41 @@ const products = [
       '/products/golden-aura/Golden-Aura-Lifestyle.jpeg',
     ],
   },
+  {
+    name: 'Golden Gleam – Tealight Holder',
+    price: 299,
+    mrp: 399,
+    discount: '25% off',
+    stock: 4,
+    category: 'HANDCRAFTED CONCRETE DÉCOR',
+    description:
+      'A beautiful handmade concrete tealight holder featuring a luxurious silver rim and textured golden finish.',
+    image: '/products/golden-gleam/Golden-Gleam-Front-Without-Candle.jpeg',
+    gallery: [
+  '/products/golden-gleam/Golden-Gleam-Front-Without-Candle.jpeg',
+  '/products/golden-gleam/Golden-Gleam-Right-Side.jpeg',
+  '/products/golden-gleam/Golden-Gleam-Top-View.jpeg',
+],
+  },
+  {
+    name: 'Royal Gleam – Tealight Holder',
+    price: 299,
+    mrp: 399,
+    discount: '25% off',
+    stock: 5,
+    category: 'HANDCRAFTED CONCRETE DÉCOR',
+    description:
+      'A unique handmade concrete tealight holder featuring a silver concrete body and a stunning textured golden top.',
+    image: '/products/royal-gleam/Royal-Gleam-Front-Without-Candle.jpeg',
+    gallery: [
+  '/products/royal-gleam/Royal-Gleam-Front-Without-Candle.jpeg',
+  '/products/royal-gleam/Royal-Gleam-Lifestyle.jpeg',
+  '/products/royal-gleam/Royal-Gleam-Right-Side.jpeg',
+  '/products/royal-gleam/Royal-Gleam-Top-View.jpeg',
+],
+  },
 ]
+
 
 
 function App() {
@@ -123,25 +161,41 @@ const [selectedImageIndex, setSelectedImageIndex] = useState(0)
   {product.description}
 </p>
 
-{product.name === 'Golden Aura – Tealight Holder' && (
-  <div className="product-price">
-    <p>
-      <strong>{'\u20B9'}249</strong>
-      <span> M.R.P: </span>
-      <del>{'\u20B9'}350</del>
-      <span> (29% off)</span>
-    </p>
-    <p>You pay {'\u20B9'}249</p>
-    <p className="product-stock">Only 2 available in stock</p>
-  </div>
-)}
+
+<div className="product-price">
+  <p>
+    <strong>{'\u20B9'}{product.price}</strong>
+    <span> M.R.P: </span>
+    <del>{'\u20B9'}{product.mrp}</del>
+    <span> ({product.discount})</span>
+  </p>
+
+  <p>You pay {'\u20B9'}{product.price}</p>
+
+  <p className="product-stock">
+  Only {product.stock} available in stock
+</p>
+</div>
+
+<a
+  href={`https://wa.me/919743488883?text=${encodeURIComponent(
+    `Hello SriGlowCraft! I want to order ${product.name} for ₹249. Please share payment and delivery details. Thank you.`
+  )}`}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="order-now-button"
+>
+  ORDER NOW – WHATSAPP
+</a>
+<br />
 <a
   href={`https://mail.google.com/mail/?view=cm&fs=1&to=sriglowcraft.tech@gmail.com&su=${encodeURIComponent('Product enquiry: ' + product.name)}&body=${encodeURIComponent("Hello SriGlowCraft,\n\nI'm interested in " + product.name + ". Please share more details.\n\nThank you.")}`}
   target="_blank"
   rel="noopener noreferrer"
 >
   ENQUIRE ABOUT THIS PIECE →
-</a>            </article>
+</a>
+           </article>
             ))}
           </div>
         </section>

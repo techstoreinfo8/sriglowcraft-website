@@ -1,0 +1,13 @@
+No.	Task	Status
+1	Decide social sharing banner image	Completed
+
+3	Test Google Search Console verification	Completed
+4	Submit sitemap to Google Search Console	Completed
+5	Complete final website testing	Completed
+6	Merge feature/custom_dec26 into main	Completed
+7	Deploy updates to Render	Completed
+
+2	Add real product photographs	Pending
+
+8	Connect a custom domain	Optional / Pending
+9	Add WhatsApp enquiry button when business number is ready	Optional / Pending
