@@ -38,6 +38,7 @@ const products = [
   '/products/golden-gleam/Golden-Gleam-Front-Without-Candle.jpeg',
   '/products/golden-gleam/Golden-Gleam-Right-Side.jpeg',
   '/products/golden-gleam/Golden-Gleam-Top-View.jpeg',
+  '/products/golden-gleam/Golden-Gleam-Lifestyle.jpeg',
 ],
   },
   {
